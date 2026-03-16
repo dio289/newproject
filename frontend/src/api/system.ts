@@ -1,0 +1,16 @@
+import request from '@/utils/request'
+
+export const getUsersApi = (params: Record<string, any>) => request.get('/api/system/users', { params })
+export const getUserDetailApi = (id: number) => request.get(`/api/system/users/${id}`)
+export const saveUserApi = (data: Record<string, any>) => request.post('/api/system/users', data)
+export const updateUserApi = (id: number, data: Record<string, any>) => request.put(`/api/system/users/${id}`, data)
+export const getRolesApi = () => request.get('/api/system/roles')
+export const saveRoleApi = (data: Record<string, any>) => request.post('/api/system/roles', data)
+export const updateRoleApi = (id: number, data: Record<string, any>) => request.put(`/api/system/roles/${id}`, data)
+export const getMenusApi = () => request.get('/api/system/menus')
+export const getDeptsApi = () => request.get('/api/system/depts')
+export const getNoticesApi = () => request.get('/api/system/notices')
+export const saveNoticeApi = (data: Record<string, any>) => request.post('/api/system/notices', data)
+export const updateNoticeApi = (id: number, data: Record<string, any>) => request.put(`/api/system/notices/${id}`, data)
+export const getLoginLogsApi = () => request.get('/api/system/logins')
+export const getOperationLogsApi = () => request.get('/api/system/operations')

@@ -1,0 +1,52 @@
+﻿server:
+  port: 8080
+
+spring:
+  application:
+    name: ops-platform
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:testdb}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USERNAME:testuser}
+    password: ${DB_PASSWORD:test123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: 0
+      timeout: 3000
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 50MB
+  quartz:
+    job-store-type: memory
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: opsScheduler
+          threadPool:
+            threadCount: 3
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+knife4j:
+  enable: true
+
+app:
+  jwt:
+    secret: ZmFrZS1zZWNyZXQtZm9yLWdyYWR1YXRpb24tZGVzaWduLW9wcy1wbGF0Zm9ybS0xMjM0NTY3ODkw
+    expire-seconds: 86400
+  file:
+    upload-path: uploads
